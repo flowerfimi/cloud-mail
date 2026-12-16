@@ -1,8 +1,8 @@
-import { env, SELF } from 'cloudflare:test';
+import { env, exports } from 'cloudflare:workers';
 import { expect } from 'vitest';
 
 export async function api(path, { token, method = 'GET', body } = {}) {
-	const response = await SELF.fetch(`http://local.test/api${path}`, {
+	const response = await exports.default.fetch(`http://local.test/api${path}`, {
 		method,
 		headers: { 'Content-Type': 'application/json', 'Accept-Language': 'en', ...(token ? { Authorization: token } : {}) },
 		body: body === undefined ? undefined : JSON.stringify(body),
@@ -20,8 +20,7 @@ export async function ok(path, options) {
 }
 
 export async function initialize() {
-	const response = await SELF.fetch(`http://local.test/api/init/${env.jwt_secret}`);
-	expect(await response.text()).toBe('success');
+	await ok('/setting/websiteConfig');
 }
 
 export async function createUser(email = 'admin@example.com') {

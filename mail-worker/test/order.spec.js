@@ -1,11 +1,13 @@
-import { env } from 'cloudflare:test';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { reset } from 'cloudflare:test';
+import { env } from 'cloudflare:workers';
+import { beforeEach, describe, expect, it } from 'vitest';
 import mailboxOrderService from '../src/service/mailbox-order-service';
 import { api, createUser, initialize, legacyPages, ok, orderPayload, rawOrderState, seedAccounts } from './helpers';
 
 describe('Mailbox order API with isolated D1 and KV', () => {
 	let admin;
-	beforeAll(async () => {
+	beforeEach(async () => {
+		await reset();
 		await initialize();
 		admin = await createUser();
 	});

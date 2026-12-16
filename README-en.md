@@ -15,7 +15,7 @@
     </p>
     <p align="center">
         <a href="https://skymail.ink">Live Demo</a> · <a href="https://docs.skymail.ink/en/">Deployment Guide</a> ·
-        <a href="/README.md">简体中文</a> | English
+        <a href="/README.md">简体中文</a> | English | <a href="/README-ja.md">日本語</a>
     </p>
     <p align="center">
         <a href="https://trendshift.io/repositories/20459" target="_blank" >
@@ -34,24 +34,6 @@ With only one domain, you can create multiple different email addresses, similar
 | ![](/doc/demo/en/demo.jpg)  | ![](/doc/demo/en/demo1.jpg) |
 |-----------------------------|-----------------------------|
 | ![](/doc/demo/en/demo2.jpg) | ![](/doc/demo/en/demo3.jpg) |
-
-## Recommended Project
-
-<table>
-  <tr>
-    <td valign="middle">
-      <a href="https://github.com/pixtalelab/pixtale">
-        <img width="30" src="https://img.022335.xyz/logo.png" alt="Pixtale" align="middle">
-      </a>
-    </td>
-    <td valign="middle">
-      <a href="https://github.com/pixtalelab/pixtale">Pixtale</a>
-    </td>
-    <td valign="middle">
-      A self-hosted cloud storage photo album app
-    </td>
-  </tr>
-</table>
 
 ## Features
 
@@ -149,12 +131,10 @@ cloud-mail
 
 Primary mailbox badges and a fixed-position switch, pinned groups, cross-group dragging, sorting by name or creation time, automatic saving, and restored UI typography. Mailbox creation, registration, and admin user creation support random prefixes, root domains, random eight-character subdomains, and manual single-level subdomains.
 
-Local checks: run `pnpm test:local` in `mail-worker/` and `pnpm build` in `mail-vue/`.
+When the settings cache is missing or outdated, the Worker initializes the database and migrates mailbox ordering on the next settings request. Repeated migrations preserve the saved order, pinned groups, and primary mailbox preference.
+
+For local checks, run `pnpm test:local` in `mail-worker/` and `pnpm test:order`, `pnpm test:subdomain`, and `pnpm build` in `mail-vue/`.
 
 ## License
 
 This project is licensed under the [MIT](LICENSE) license.
-
-## Communication
-
-[Telegram](https://t.me/cloud_mail_tg)

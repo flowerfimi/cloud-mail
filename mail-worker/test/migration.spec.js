@@ -1,15 +1,18 @@
-import { env } from 'cloudflare:test';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { reset } from 'cloudflare:test';
+import { env } from 'cloudflare:workers';
+import { beforeEach, describe, expect, it } from 'vitest';
+import constant from '../src/const/constant';
+import KvConst from '../src/const/kv-const';
 import { dbInit } from '../src/init/init';
 import { initialize } from './helpers';
 
 describe('Mailbox order migration preserves existing records', () => {
-	beforeAll(async () => {
+	beforeEach(async () => {
+		await reset();
 		const context = { env };
 		const upstreamSteps = [
-			'intDB', 'v1_1DB', 'v1_2DB', 'v1_3DB', 'v1_3_1DB', 'v1_4DB', 'v1_5DB',
-			'v1_6DB', 'v1_7DB', 'v2DB', 'v2_3DB', 'v2_4DB', 'v2_5DB', 'v2_6DB',
-			'v2_7DB', 'v2_8DB', 'v2_9DB', 'v3_0DB', 'v3_1DB', 'v3_2DB', 'v3_3DB', 'v3_4DB',
+			'intDB', 'v2_3DB', 'v2_4DB', 'v2_5DB', 'v2_6DB', 'v2_7DB', 'v2_8DB',
+			'v3_0DB', 'v3_1DB', 'v3_2DB', 'v3_3DB', 'v3_4DB',
 		];
 		for (const step of upstreamSteps) await dbInit[step](context);
 		await env.db.batch([
@@ -44,7 +47,9 @@ describe('Mailbox order migration preserves existing records', () => {
 		const before = (await env.db.prepare('SELECT * FROM account ORDER BY account_id').all()).results;
 		const beforeUser = await env.db.prepare('SELECT * FROM user WHERE user_id = 1').first();
 		const beforeMail = (await env.db.prepare('SELECT * FROM email').all()).results;
+		await env.kv.put(KvConst.SETTING, JSON.stringify({ version: constant.SETTING_VERSION - 1 }));
 		await initialize();
+		expect((await env.kv.get(KvConst.SETTING, 'json')).version).toBe(constant.SETTING_VERSION);
 		expect((await env.db.prepare('SELECT * FROM account ORDER BY account_id').all()).results).toEqual(before);
 		expect(await env.db.prepare('SELECT * FROM user WHERE user_id = 1').first()).toEqual(beforeUser);
 		expect(await env.db.prepare('SELECT sync_delete FROM setting').first('sync_delete')).toBe(1);

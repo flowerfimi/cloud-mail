@@ -15,7 +15,7 @@
     </p>
     <p align="center" >
         <a href="https://skymail.ink">在线演示</a> · <a href="https://docs.skymail.ink">部署文档</a> ·
-        <a align="center"><a href="README-en.md">English</a> | 简体中文</a>
+        <a align="center"><a href="README-en.md">English</a> | 简体中文 | <a href="README-ja.md">日本語</a></a>
     </p>
     <p align="center">
         <a href="https://trendshift.io/repositories/20459" target="_blank" >
@@ -37,25 +37,6 @@
 | ![](/doc/demo/demo.jpg)  | ![](/doc/demo/demo1.jpg) |
 |--------------------------|--------------------------|
 | ![](/doc/demo/demo2.jpg) | ![](/doc/demo/demo3.jpg) |
-
-
-## 推荐项目
-
-<table>
-  <tr>
-    <td valign="middle">
-      <a href="https://github.com/pixtalelab/pixtale">
-        <img width="30" src="https://img.022335.xyz/logo.png" alt="Pixtale" align="middle">
-      </a>
-    </td>
-    <td valign="middle">
-      <a href="https://github.com/pixtalelab/pixtale">Pixtale</a>
-    </td>
-    <td valign="middle">
-      一个自托管云存储相册应用
-    </td>
-  </tr>
-</table>
 
 ## 功能介绍
 
@@ -154,16 +135,10 @@ cloud-mail
 
 主邮箱标记与固定开关、置顶分组、跨组拖拽、名称／创建时间排序及自动保存；恢复旧版界面字体。新增邮箱、注册和管理员建用户支持随机前缀、根域邮箱、8 位随机子域及手动一级子域邮箱。
 
-本地验证：在 `mail-worker/` 执行 `pnpm test:local`，在 `mail-vue/` 执行 `pnpm build`。
+首次读取设置时，如果缓存缺失或版本发生变化，Worker 会自动初始化数据库并执行邮箱排序迁移。重复迁移会保留已保存的排序、置顶分组和主邮箱固定偏好。
+
+本地验证可在 `mail-worker/` 执行 `pnpm test:local`，在 `mail-vue/` 执行 `pnpm test:order`、`pnpm test:subdomain` 和 `pnpm build`。
 
 ## 许可证
 
-本项目采用 [MIT](LICENSE) 许可证	
-
-
-## 交流
-
-[Telegram](https://t.me/cloud_mail_tg)
-
-
-
+本项目采用 [MIT](LICENSE) 许可证

@@ -1,8 +1,7 @@
 # Only used by the local Workers Vitest pool. No production resources or build hook.
 name = "cloud-mail-local-tests"
 main = "../src/index.js"
-# @cloudflare/vitest-pool-workers 0.7.8 bundles the 2025-03-10 runtime.
-compatibility_date = "2025-03-10"
+compatibility_date = "2025-06-04"
 
 [[d1_databases]]
 binding = "db"
